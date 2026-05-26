@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda | PATA-DATA</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+
+    <div class="logo-container">
+        <img src="logo.png" alt="Logo PATA-DATA" class="logo">
+        <span class="brand-name">PATA-DATA</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="collar.html">El Collar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+    </ul>
+
+    <a href="tienda.html" class="btn-primary">Comprar</a>
+
+</nav>
+</header>
+
+<main>
+<div class="tienda-container">
+
+    <!-- PRODUCTO -->
+    <div class="producto">
+        <h1>Collar Inteligente PATA-DATA</h1>
+        <div class="producto-imagen">
+            <img id="imagen-producto" src="collarS.png" alt="Collar PATA-DATA">
+        </div>
+        <div class="tallas">
+            <span>Tallas: </span>
+            <button class="talla-btn">S</button>
+            <button class="talla-btn">M</button>
+            <button class="talla-btn">L</button>
+        </div>
+        <button class="agregar-carrito">Agregar al carrito</button>
+        <p><strong>Precio:</strong> <span id="precio-producto">$999 MXN</span></p>
+        <p><strong>Descripción:</strong> Collar rastreador con monitoreo de actividad para tu mascota.</p>
+        <p><strong>Características clave:</strong> GPS, monitoreo de actividad, resistente al agua.</p>
+    </div>
+
+    <!-- CARRITO -->
+    <div class="carrito">
+        <h2>Carrito</h2>
+        <div class="carrito-items">
+            <p class="carrito-vacio">Tu carrito está vacío</p>
+        </div>
+        <p class="carrito-total">Total: <span>$0 MXN</span></p>
+        <button class="btn-comprar">Finalizar compra</button>
+    </div>
+
+</div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>© 2026 PATA-DATA. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+    
+// ====== JS DE LA TIENDA ======
+document.addEventListener("DOMContentLoaded", () => {
+
+    const botonesTalla = document.querySelectorAll(".talla-btn");
+    const btnAgregar = document.querySelector(".agregar-carrito");
+    const carritoItems = document.querySelector(".carrito-items");
+    const totalSpan = document.querySelector(".carrito-total span");
+    const btnFinalizar = document.querySelector(".btn-comprar");
+    const imagenProducto = document.getElementById("imagen-producto");
+    const precioProducto = document.getElementById("precio-producto");
+
+    let tallaSeleccionada = null;
+    let carrito = [];
+
+    const producto = {
+        nombre: "Collar Inteligente PATA-DATA"
+    };
+
+    // PRECIOS POR TALLA
+    const precios = {
+        S: 999,
+        M: 1199,
+        L: 1399
+    };
+
+    // SELECCION DE TALLA + CAMBIO DE IMAGEN + PRECIO
+    botonesTalla.forEach(boton => {
+        boton.addEventListener("click", () => {
+
+            botonesTalla.forEach(b => b.classList.remove("activa"));
+            boton.classList.add("activa");
+
+            tallaSeleccionada = boton.textContent;
+
+            // CAMBIO DE IMAGEN
+            if(tallaSeleccionada === "S") imagenProducto.src = "collarS.png";
+            if(tallaSeleccionada === "M") imagenProducto.src = "collarM.png";
+            if(tallaSeleccionada === "L") imagenProducto.src = "collarL.png";
+
+            // CAMBIO DE PRECIO
+            if(precioProducto){
+                precioProducto.textContent = `$${precios[tallaSeleccionada]} MXN`;
+}
+        });
+    });
+
+    // AGREGAR AL CARRITO
+    btnAgregar.addEventListener("click", () => {
+
+        if(!tallaSeleccionada){
+            alert("Selecciona una talla primero");
+            return;
+        }
+
+        carrito.push({
+            ...producto,
+            talla: tallaSeleccionada,
+            precio: precios[tallaSeleccionada]
+        });
+
+        renderCarrito();
+    });
+
+    // RENDER CARRITO
+    function renderCarrito(){
+
+        carritoItems.innerHTML = "";
+
+        if(carrito.length === 0){
+            carritoItems.innerHTML = `<p class="carrito-vacio">Tu carrito está vacío</p>`;
+            totalSpan.textContent = "$0 MXN";
+            return;
+        }
+
+        let total = 0;
+
+        carrito.forEach(item => {
+            total += item.precio;
+
+            const div = document.createElement("div");
+            div.classList.add("carrito-item");
+
+            div.innerHTML = `
+                <span>${item.nombre} (${item.talla})</span>
+                <span>$${item.precio}</span>
+            `;
+
+            carritoItems.appendChild(div);
+        });
+
+        totalSpan.textContent = `$${total} MXN`;
+    }
+
+    // FINALIZAR COMPRA
+    btnFinalizar.addEventListener("click", () => {
+
+        if(carrito.length === 0){
+            alert("Tu carrito está vacío");
+            return;
+        }
+
+        alert("Compra Realizada!\nGracias por tu pedido. Total: " + totalSpan.textContent);
+
+        carrito = [];
+        renderCarrito();
+    });
+
+});
+</script>
+
+</body>
+</html>

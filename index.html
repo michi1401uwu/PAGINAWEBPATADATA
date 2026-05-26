@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATA-DATA | Collar Inteligente</title>
+
+    <!-- Tipografías -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo PATA-DATA" class="logo">
+            <span class="brand-name">PATA-DATA</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="collar.html">El Collar</a></li>
+            <li><a href="blog.html">Blog</a></li>
+        </ul>
+
+        <a href="tienda.html" class="btn-primary">Comprar</a>
+
+    </nav>
+</header>
+
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-text">
+        <h1>
+            Siempre a una <span class="highlight">Pata</span> de ti
+        </h1>
+
+        <p>
+            Collar rastreador GPS en tiempo real, monitoreo de actividad,
+            asistente IA y personalización de perfil.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="tienda.html" class="btn-primary">Comprar Ahora</a>
+            <a href="#" class="btn-secondary">Explorar</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- CONFIANZA -->
+<section class="trust-section">
+    <h2 class="trust-big">
+        Más de <span>100,000</span>
+    </h2>
+
+    <p class="trust-small">
+        dueños tranquilos
+    </p>
+</section>
+
+
+<!-- MISION -->
+<section class="mission">
+
+    <div class="mission-container">
+
+        <div class="mission-image">
+            <img src="cachorro.jpg" alt="Perritos felices jugando" loading="lazy">
+        </div>
+
+        <div class="mission-text">
+            <h2>
+                Nuestra Misión: <br>
+                Tu Tranquilidad y Su Seguridad
+            </h2>
+
+            <p>
+                En <span>PATA-DATA</span>, creemos que la conexión con tu perro es una historia en constante evolución.
+                No solo creamos tecnología; construimos el puente emocional entre la seguridad y la aventura.
+            </p>
+
+            <p>
+                Cada collar es un punto de datos que protege, informa y celebra la vida de tu mejor amigo,
+                transformando cada caminata en una memoria segura.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COLLAR (CARRUSEL) -->
+<section class="collar">
+
+    <h2 class="collar-title">
+        Diseñado para Cualquier <span>Terreno</span>
+    </h2>
+
+    <div class="carousel">
+
+        <button class="arrow left" onclick="prevSlide()">❮</button>
+
+        <img id="carousel-image" src="collar1.png" alt="Collar">
+        
+        <button class="arrow right" onclick="nextSlide()">❯</button>
+
+    </div>
+
+</section>
+
+
+<!-- TESTIMONIOS -->
+<section class="testimonials">
+
+    <h2>Testimonios</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="test1.jpg" alt="Usuario satisfecho con su perro" loading="lazy">
+            <p>Gracias al rastreo en tiempo real, encontré a mi perro en minutos.</p>
+        </div>
+
+        <div class="card">
+            <img src="test2.jpg" alt="Primer plano de collar inteligente" loading="lazy">
+            <p>La precisión y el diseño hacen que sea un producto increíble.</p>
+        </div>
+
+        <div class="card">
+            <img src="test3.jpg" alt="Perro activo corriendo en el parque" loading="lazy">
+            <p>Perfecto para perros activos, resistente y confiable.</p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    <p>© 2026 PATA-DATA</p>
+</footer>
+
+
+<!-- JS DEL CARRUSEL + NAVBAR SCROLL -->
+<script>
+let images = [
+    "collar1.png",
+    "collar2.png",
+    "collar3.png"
+];
+
+let current = 0;
+
+function showImage() {
+    const img = document.getElementById("carousel-image");
+    img.classList.add("fade-out");
+    setTimeout(() => {
+        img.src = images[current];
+        img.classList.remove("fade-out");
+    }, 300);
+}
+
+function nextSlide() {
+    current = (current + 1) % images.length;
+    showImage();
+}
+
+function prevSlide() {
+    current = (current - 1 + images.length) % images.length;
+    showImage();
+}
+
+// Navbar scroll
+window.addEventListener("scroll", () => {
+    const navbar = document.querySelector(".navbar");
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+});
+</script>
+
+</body>
+</html>
